@@ -16,6 +16,29 @@ export const metadata: Metadata = {
   icons: {
     icon: "/logo.svg",
   },
+  openGraph: {
+    title: "Next Level Gymnastics | Elite Mentorship Program",
+    description:
+      "A non-profit mentorship program connecting NCAA and elite gymnasts with the next generation of athletes.",
+    url: "https://nxtgymnastics.com",
+    siteName: "Next Level Gymnastics",
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1664304753462-834b4af2efa8?auto=format&fit=crop&w=1200&q=80",
+        width: 1200,
+        height: 630,
+        alt: "Gymnast on rings",
+      },
+    ],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Next Level Gymnastics | Elite Mentorship Program",
+    description:
+      "A non-profit mentorship program connecting NCAA and elite gymnasts with the next generation of athletes.",
+    images: ["https://images.unsplash.com/photo-1664304753462-834b4af2efa8?auto=format&fit=crop&w=1200&q=80"],
+  },
 };
 
 export default function RootLayout({

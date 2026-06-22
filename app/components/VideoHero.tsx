@@ -21,10 +21,11 @@ interface Props {
   videoId: string;
   startSeconds: number;
   endSeconds: number;
+  fallbackImage: string;
   children: React.ReactNode;
 }
 
-export default function VideoHero({ videoId, startSeconds, endSeconds, children }: Props) {
+export default function VideoHero({ videoId, startSeconds, endSeconds, fallbackImage, children }: Props) {
   const divRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YTPlayer | null>(null);
 
@@ -76,7 +77,10 @@ export default function VideoHero({ videoId, startSeconds, endSeconds, children 
   }, [videoId, startSeconds, endSeconds]);
 
   return (
-    <section className="relative h-[90vh] min-h-[600px] flex items-center justify-center overflow-hidden">
+    <section
+      className="relative h-[90vh] min-h-[600px] flex items-center justify-center overflow-hidden"
+      style={{ backgroundImage: `url(${fallbackImage})`, backgroundSize: "cover", backgroundPosition: "center" }}
+    >
       {/* YouTube player div — API replaces this with an iframe */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div
