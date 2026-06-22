@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Minimal YouTube IFrame API types
 interface YTPlayer {
@@ -12,7 +12,7 @@ interface YTPlayerConstructor {
 }
 declare global {
   interface Window {
-    YT: { Player: YTPlayerConstructor; PlayerState: { ENDED: number } };
+    YT: { Player: YTPlayerConstructor; PlayerState: { ENDED: number; PLAYING: number } };
     onYouTubeIframeAPIReady?: () => void;
   }
 }
@@ -28,6 +28,7 @@ interface Props {
 export default function VideoHero({ videoId, startSeconds, endSeconds, fallbackImage, children }: Props) {
   const divRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YTPlayer | null>(null);
+  const [videoPlaying, setVideoPlaying] = useState(false);
 
   useEffect(() => {
     function initPlayer() {
@@ -50,7 +51,9 @@ export default function VideoHero({ videoId, startSeconds, endSeconds, fallbackI
         events: {
           onReady: (e: { target: YTPlayer }) => e.target.playVideo(),
           onStateChange: (e: { data: number }) => {
-            // When clip ends, seek back to start and keep playing
+            if (e.data === window.YT.PlayerState.PLAYING) {
+              setVideoPlaying(true);
+            }
             if (e.data === window.YT.PlayerState.ENDED) {
               playerRef.current?.seekTo(startSeconds, true);
               playerRef.current?.playVideo();
@@ -77,10 +80,18 @@ export default function VideoHero({ videoId, startSeconds, endSeconds, fallbackI
   }, [videoId, startSeconds, endSeconds]);
 
   return (
-    <section
-      className="relative h-[90vh] min-h-[600px] flex items-center justify-center overflow-hidden"
-      style={{ backgroundImage: `url(${fallbackImage})`, backgroundSize: "cover", backgroundPosition: "center" }}
-    >
+    <section className="relative h-[90vh] min-h-[600px] flex items-center justify-center overflow-hidden">
+      {/* Fallback image — visible until video starts playing */}
+      <div
+        className="absolute inset-0 transition-opacity duration-700"
+        style={{
+          backgroundImage: `url(${fallbackImage})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          opacity: videoPlaying ? 0 : 1,
+        }}
+      />
+
       {/* YouTube player div — API replaces this with an iframe */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div
