@@ -19,13 +19,13 @@ export const siteImages = {
   homeWhatWeDo: "https://images.unsplash.com/photo-1620188478901-397264fc284b?auto=format&fit=crop&w=900&q=80",
 
   /** Left image in the two-photo grid ("The Experience" section) */
-  homeGridLeft: "https://images.pexels.com/photos/3763113/pexels-photo-3763113.jpeg?auto=compress&cs=tinysrgb&w=900&h=700&dpr=1",
+  homeGridLeft: "/images/medal.webp",
 
   /** Right image in the two-photo grid ("The Experience" section) */
-  homeGridRight: "https://images.pexels.com/photos/3763707/pexels-photo-3763707.jpeg?auto=compress&cs=tinysrgb&w=900&h=700&dpr=1",
+  homeGridRight: "/images/Celebrate.jpg",
 
   /** Full-screen background on the final CTA banner */
-  homeCtaBanner: "https://images.unsplash.com/photo-1742249739458-7f49d1cec452?auto=format&fit=crop&w=1920&q=80",
+  homeCtaBanner: "/images/actionPB.jpg",
 
 
   // ─── About page ─────────────────────────────────────────────────────────────

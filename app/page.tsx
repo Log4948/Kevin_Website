@@ -51,8 +51,8 @@ const testimonials = [
 export default function HomePage() {
   return (
     <>
-      {/* Hero — YouTube clip 12:30–13:00 on loop */}
-      <VideoHero videoId="vm5HFeBo4ZA" startSeconds={750} endSeconds={780}>
+      {/* Hero — YouTube clip 12:45–13:00 on loop */}
+      <VideoHero videoId="vm5HFeBo4ZA" startSeconds={765} endSeconds={780}>
         <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
           <p className="hero-tag text-[#C9A84C] text-sm font-semibold uppercase tracking-widest mb-4">
             A 501(c)(3) Non-Profit Mentorship Program
